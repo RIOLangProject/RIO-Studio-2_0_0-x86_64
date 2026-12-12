@@ -1,0 +1,58 @@
+{
+  "name": "rio-studio",
+  "productName": "RIO Studio",
+  "version": "2.0.0",
+  "description": "Development studio for the RIO language (Electron, custom window, no GTK)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "license": "SEE LICENSE IN README.md",
+  "dependencies": {
+    "monaco-editor": "0.52.2"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "RIO",
+  "homepage": "https://github.com/rio-lang",
+  "build": {
+    "appId": "org.rio.studio",
+    "productName": "RIO Studio",
+    "asar": false,
+    "compression": "normal",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "package.json",
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/monaco-editor/min/**/*",
+      "!node_modules/monaco-editor/{dev,esm,min-maps}/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development",
+      "icon": "assets/rio-studio.png",
+      "executableName": "rio-studio",
+      "synopsis": "Development studio for the RIO language",
+      "mimeTypes": [
+        "text/x-rio"
+      ],
+      "desktop": {
+        "StartupWMClass": "rio-studio"
+      },
+      "executableArgs": [
+        "--no-sandbox"
+      ]
+    },
+    "appImage": {
+      "artifactName": "RIO-Studio-${version}-${arch}.AppImage"
+    }
+  }
+}

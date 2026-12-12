@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file: blob:; worker-src 'self' file: blob:; img-src 'self' file: data:; font-src 'self' file: data:">
+<title>RIO Studio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" data-name="vs/editor/editor.main" href="../../node_modules/monaco-editor/min/vs/editor/editor.main.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <span id="tb-logo"></span>
+    <nav id="menubar"></nav>
+    <button id="cmdcenter" class="nodrag" title=""><span class="ico" data-ico="search"></span><span id="cmd-text">RIO Studio</span></button>
+    <div id="tb-right">
+      <button class="tbtn nodrag" id="tg-sidebar" data-ico="sidebar" data-i18n-title="Toggle sidebar"></button>
+      <button class="tbtn nodrag" id="tg-panel" data-ico="panel" data-i18n-title="Toggle terminal"></button>
+      <span class="tb-sep"></span>
+      <button class="wbtn nodrag" id="w-min" data-ico="minimize"></button>
+      <button class="wbtn nodrag" id="w-max" data-ico="maximize"></button>
+      <button class="wbtn nodrag close" id="w-close" data-ico="close"></button>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="activity">
+      <button class="act" id="act-explorer" data-ico="files" data-i18n-title="Explorer"></button>
+      <button class="act" id="act-libs" data-ico="package" data-i18n-title="Libraries"></button>
+      <div class="grow"></div>
+      <button class="act" id="act-settings" data-ico="gear" data-i18n-title="Settings"></button>
+    </aside>
+
+    <aside id="sidebar">
+      <section id="view-explorer" class="view">
+        <div class="view-head">
+          <span id="root-label" class="view-title"></span>
+          <span class="head-btns">
+            <button class="ibtn" id="ex-newfile" data-ico="newfile" data-i18n-title="New file"></button>
+            <button class="ibtn" id="ex-newfolder" data-ico="newfolder" data-i18n-title="New folder"></button>
+            <button class="ibtn" id="ex-refresh" data-ico="refresh" data-i18n-title="Refresh"></button>
+            <button class="ibtn" id="ex-open" data-ico="folderopen" data-i18n-title="Open folder"></button>
+          </span>
+        </div>
+        <div id="tree" tabindex="0"></div>
+      </section>
+      <section id="view-libs" class="view" hidden>
+        <div class="view-head">
+          <span class="view-title" data-i18n="LIBRARIES"></span>
+          <span class="head-btns">
+            <button class="ibtn" id="lb-add" data-ico="add" data-i18n-title="Install a library (.riox)"></button>
+            <button class="ibtn" id="lb-del" data-ico="remove" data-i18n-title="Remove the selected library"></button>
+            <button class="ibtn" id="lb-refresh" data-ico="refresh" data-i18n-title="Refresh the list"></button>
+          </span>
+        </div>
+        <div id="libs-list"></div>
+        <div class="side-buttons">
+          <button class="btn" id="lb-insert" data-i18n="Insert import in the file"></button>
+          <button class="btn" id="lb-build" data-i18n="Build a library from source..."></button>
+          <button class="btn" id="lb-header" data-i18n="Generate rio.h in the project"></button>
+        </div>
+      </section>
+    </aside>
+    <div class="sash v" id="sash-side"></div>
+
+    <section id="center">
+      <div id="tabbar">
+        <div id="tabs"></div>
+        <div id="tab-actions">
+          <button class="ibtn" data-cmd="run" data-ico="play" data-i18n-title="Run the program (F5)"></button>
+          <button class="ibtn" data-cmd="debug" data-ico="bug" data-i18n-title="Run with a per-instruction trace (F6)"></button>
+          <button class="ibtn" data-cmd="build" data-ico="build" data-i18n-title="Build a standalone executable (F7)"></button>
+          <button class="ibtn" data-cmd="stop" data-ico="stop" data-i18n-title="Stop the running program (Shift+F5)"></button>
+          <button class="ibtn" data-cmd="check" data-ico="check" data-i18n-title="Check the file now (F8)"></button>
+        </div>
+      </div>
+      <div id="editor-area">
+        <div id="welcome"></div>
+        <div id="editor"></div>
+        <div id="viewer" hidden>
+          <div id="viewer-bar"><span id="viewer-info"></span><span class="grow"></span>
+            <button class="btn" id="viewer-zoom"></button><button class="btn" id="viewer-text" hidden></button></div>
+          <div id="viewer-stage"><img id="viewer-img" alt="" draggable="false"></div>
+        </div>
+      </div>
+      <div class="sash h" id="sash-panel"></div>
+      <div id="panel">
+        <div id="panel-head">
+          <div id="panel-tabs">
+            <button class="ptab active" data-pane="terminal" data-i18n="Terminal"></button>
+            <button class="ptab" data-pane="problems" id="ptab-problems"></button>
+            <button class="ptab" data-pane="output" data-i18n="Output"></button>
+          </div>
+          <span class="head-btns">
+            <button class="ibtn" id="pn-clear" data-ico="clear" data-i18n-title="Clear"></button>
+            <button class="ibtn" id="pn-close" data-ico="close" data-i18n-title="Close"></button>
+          </span>
+        </div>
+        <div id="pane-terminal" class="pane">
+          <div id="term-out" class="console"></div>
+          <div id="term-input-row"><span id="term-prompt"></span><input id="term-input" spellcheck="false" autocomplete="off"></div>
+        </div>
+        <div id="pane-problems" class="pane" hidden></div>
+        <div id="pane-output" class="pane" hidden><div id="tool-out" class="console"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="statusbar">
+    <button id="st-problems" class="st"></button>
+    <span id="st-left" class="st grow"></span>
+    <button id="st-rio" class="st"></button>
+    <span id="st-pos" class="st"></span>
+    <span id="st-lang" class="st"></span>
+  </footer>
+</div>
+<div id="overlay"></div>
+<div id="menu-layer"></div>
+
+<script src="../../node_modules/monaco-editor/min/vs/loader.js"></script>
+<script src="logo.js"></script>
+<script src="i18n.js"></script>
+<script src="rio-lang.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
